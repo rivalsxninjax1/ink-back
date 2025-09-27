@@ -17,7 +17,6 @@ gunicorn==22.0.0
 
 # Images & utils
 Pillow==11.0.0
-python-decouple==3.8
 
 celery[redis]==5.4.0
 python-dotenv==1.0.1

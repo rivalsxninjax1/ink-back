@@ -74,7 +74,6 @@ LOCAL_APPS = [
     "billing",
     "reports",
     "engagement",
-    "storefront",
     "integrations",
 ]
 
@@ -121,7 +120,6 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
             BASE_DIR / "templates",
-            BASE_DIR / "frontend" / "rms_admin_spa",  # so index.html is found
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -238,7 +236,6 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
-    BASE_DIR / "frontend" / "rms_admin_spa",  # where React build is copied
 ]
 
 MEDIA_URL = "/media/"

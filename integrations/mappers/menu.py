@@ -23,12 +23,11 @@ class MenuMapper:
     def map_full_menu(self, internal_menu: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
         """Transform internal menu to all platform formats.
 
-        Return a dict keyed by platform identifier: { 'UBEREATS': {...}, 'DOORDASH': {...}, 'GRUBHUB': {...} }
+        Return a dict keyed by platform identifier: { 'UBEREATS': {...}, 'DOORDASH': {...} }
         """
         ue_payload = self._map_for_ubereats(internal_menu)
         dd_payload = self._map_for_doordash(internal_menu)
-        gh_payload = self._map_for_grubhub(internal_menu)
-        return {"UBEREATS": ue_payload, "DOORDASH": dd_payload, "GRUBHUB": gh_payload}
+        return {"UBEREATS": ue_payload, "DOORDASH": dd_payload}
 
     def handle_modifier_conflicts(self, modifiers: List[Dict[str, Any]]) -> ResolvedModifiers:
         """Resolve modifier conflicts across platforms.
@@ -70,9 +69,5 @@ class MenuMapper:
 
     def _map_for_doordash(self, menu: Dict[str, Any]) -> Dict[str, Any]:
         # TODO: Translate internal structure to DoorDash schema
-        return {"categories": [], "items": []}
-
-    def _map_for_grubhub(self, menu: Dict[str, Any]) -> Dict[str, Any]:
-        # TODO: Translate internal structure to Grubhub schema
         return {"categories": [], "items": []}
 

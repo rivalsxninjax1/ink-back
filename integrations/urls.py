@@ -10,7 +10,6 @@ urlpatterns = [
     # New direct provider webhooks
     path("ubereats/webhook/", v2.ubereats_webhook, name="ubereats_webhook"),
     path("doordash/webhook/", v2.doordash_webhook, name="doordash_webhook"),
-    path("grubhub/webhook/", v2.grubhub_webhook, name="grubhub_webhook"),
 
     # Back-office APIs
     path("menu/sync/", views.sync_menu, name="sync_menu"),

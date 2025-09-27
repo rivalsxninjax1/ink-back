@@ -99,7 +99,8 @@ class ErrorHandlingMiddleware(MiddlewareMixin):
                 'status_code': 404
             }, status=404)
         
-        return render(request, 'storefront/404.html', status=404)
+        # Minimal non-API 404 response (no storefront templates in backend-only repo)
+        return HttpResponse("404 Not Found", status=404)
     
     def _handle_403(self, request: HttpRequest, exception: Exception, context: dict) -> HttpResponse:
         """
@@ -120,7 +121,8 @@ class ErrorHandlingMiddleware(MiddlewareMixin):
                 'status_code': 403
             }, status=403)
         
-        return render(request, 'storefront/403.html', status=403)
+        # Minimal non-API 403 response
+        return HttpResponse("403 Forbidden", status=403)
     
     def _handle_400(self, request: HttpRequest, exception: Exception, context: dict) -> HttpResponse:
         """
@@ -151,7 +153,8 @@ class ErrorHandlingMiddleware(MiddlewareMixin):
                 'status_code': 400
             }, status=400)
         
-        return render(request, 'storefront/400.html', status=400)
+        # Minimal non-API 400 response
+        return HttpResponse("400 Bad Request", status=400)
     
     def _handle_database_error(self, request: HttpRequest, exception: Exception, context: dict) -> HttpResponse:
         """
@@ -175,7 +178,8 @@ class ErrorHandlingMiddleware(MiddlewareMixin):
                 'status_code': 500
             }, status=500)
         
-        return render(request, 'storefront/500.html', status=500)
+        # Minimal non-API 500 response
+        return HttpResponse("500 Internal Server Error", status=500)
     
     def _handle_500(self, request: HttpRequest, exception: Exception, context: dict) -> HttpResponse:
         """
@@ -200,7 +204,8 @@ class ErrorHandlingMiddleware(MiddlewareMixin):
                 'status_code': 500
             }, status=500)
         
-        return render(request, 'storefront/500.html', status=500)
+        # Minimal non-API 500 response
+        return HttpResponse("500 Internal Server Error", status=500)
     
     def _is_api_request(self, request: HttpRequest) -> bool:
         """

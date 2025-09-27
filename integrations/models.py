@@ -55,7 +55,6 @@ class IntegrationToken(models.Model):
     PLATFORM_CHOICES = (
         ("UBEREATS", "Uber Eats"),
         ("DOORDASH", "DoorDash"),
-        ("GRUBHUB", "Grubhub"),
     )
 
     platform = models.CharField(max_length=20, choices=PLATFORM_CHOICES, db_index=True)

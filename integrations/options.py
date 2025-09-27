@@ -57,7 +57,6 @@ class DeliveryOptionsEngine:
         opts = DeliveryOptions(options=[
             Option(platform="UBEREATS", fee=Decimal("3.99"), eta_minutes=35, available=True),
             Option(platform="DOORDASH", fee=Decimal("4.49"), eta_minutes=30, available=True),
-            Option(platform="GRUBHUB", fee=Decimal("4.99"), eta_minutes=45, available=True),
         ])
         cache.set(cache_key, opts, timeout=30)
         return opts
@@ -78,4 +77,3 @@ class DeliveryOptionsEngine:
         """
         best = sorted(options.options, key=lambda o: (o.fee, o.eta_minutes))[0]
         return RecommendedOption(platform=best.platform, rationale="lowest_fee_then_fastest")
-

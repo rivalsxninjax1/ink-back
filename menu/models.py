@@ -258,9 +258,8 @@ class MenuCategory(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        """Get the URL for this category."""
-        from django.urls import reverse
-        return reverse('storefront:category_detail', kwargs={'slug': self.slug})
+        """API absolute URL for this category (backend-only)."""
+        return f"/api/menu/categories/{self.pk}/"
 
     def get_full_path(self) -> str:
         """Get the full category path."""
@@ -709,12 +708,8 @@ class MenuItem(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        """Get the URL for this menu item."""
-        from django.urls import reverse
-        return reverse('storefront:menu_item_detail', kwargs={
-            'category_slug': self.category.slug,
-            'item_slug': self.slug
-        })
+        """API absolute URL for this menu item (backend-only)."""
+        return f"/api/menu/items/{self.pk}/"
 
     def get_display_price(self) -> str:
         """Get formatted price for display."""

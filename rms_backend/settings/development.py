@@ -106,7 +106,6 @@ DOORDASH_FEE = '0.00'
 # Include our static directory for development
 STATICFILES_DIRS = [
     BASE_DIR / "static",
-    BASE_DIR / "frontend" / "admin_spa",  # Include React build files
 ]
 
 # Use regular static files storage in development
@@ -117,8 +116,13 @@ STORAGES["staticfiles"] = {
 # -----------------------------------------------------------------------------
 # Django Extensions (Development)
 # -----------------------------------------------------------------------------
-if "django_extensions" not in INSTALLED_APPS:
-    INSTALLED_APPS.append("django_extensions")
+try:
+    import django_extensions  # type: ignore  # noqa: F401
+    if "django_extensions" not in INSTALLED_APPS:
+        INSTALLED_APPS.append("django_extensions")
+except Exception:
+    # Optional in development; skip if not installed
+    pass
 
 # -----------------------------------------------------------------------------
 # Debug Toolbar (Development)

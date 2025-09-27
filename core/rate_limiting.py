@@ -221,11 +221,8 @@ class RateLimitMiddleware(MiddlewareMixin):
                 'status_code': 429
             }, status=429)
         
-        # For web requests, return HTML response
-        from django.shortcuts import render
-        return render(request, 'storefront/429.html', {
-            'message': message
-        }, status=429)
+        # For non-API requests, return a minimal HTML/text response
+        return HttpResponse(f"429 Too Many Requests: {message}", status=429)
     
     def _is_api_request(self, request: HttpRequest) -> bool:
         """

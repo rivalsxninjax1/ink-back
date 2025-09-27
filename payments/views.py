@@ -415,9 +415,9 @@ def checkout_success(request: HttpRequest) -> HttpResponse:
 
 @require_http_methods(["GET"])
 def checkout_cancel(request: HttpRequest) -> HttpResponse:
-    """Redirect back to cart when user cancels on Stripe."""
-    from django.shortcuts import redirect
-    return redirect("storefront:cart_full")
+    """Simple cancel page when user aborts Stripe checkout."""
+    from django.shortcuts import render
+    return render(request, "payments/checkout_cancel.html")
 
 
 # -----------------------------------------------------------------------------
