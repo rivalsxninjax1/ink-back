@@ -15,7 +15,9 @@ Quick Start
 - Install dependencies:
   - pip install --upgrade pip
   - pip install -r requirements.txt
+  - pip install -r requirements/dev.txt  # tests & linting
 - Environment variables: copy `.env` (or create). Minimum required:
+  - cp .env.example .env
   - DJANGO_SECRET_KEY=your-secret
   - DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
   - DEBUG=1
@@ -169,4 +171,3 @@ Notes for Frontend Developers
 - This backend exposes authenticated REST endpoints. Use JWT Bearer tokens in the Authorization header.
 - Refer to /api/docs for the precise, live API schema of this environment.
 - Storefront HTML pages and the React admin are intentionally removed; your app should render its own UI.
-

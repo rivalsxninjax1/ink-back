@@ -25,6 +25,7 @@ rms-admin/dist/
 # Logs
 logs/
 *.log
+cookies.txt
 
 # OS/IDE
 .DS_Store

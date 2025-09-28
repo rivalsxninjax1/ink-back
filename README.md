@@ -4,11 +4,19 @@
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+pip install -r requirements/dev.txt  # tests & linting
+cp .env.example .env
 python manage.py makemigrations
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
+
+## Development
+- Lint: `make lint`
+- Format: `make fmt`
+- Tests: `make test`
+- Health check: GET `/health/`
 
 ### Auth (JWT)
 - Obtain token: POST /api/auth/token/ {"username","password"}
