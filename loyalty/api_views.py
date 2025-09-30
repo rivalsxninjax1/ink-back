@@ -8,9 +8,11 @@ from rest_framework import viewsets, status, filters
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from loyalty.models import LoyaltyProfile, LoyaltyRank, LoyaltyPointsLedger
 from .api_serializers import LoyaltyProfileSerializer, LoyaltyRankSerializer, LoyaltyPointsLedgerSerializer
+from loyalty.services import eligible_discount_for_user
 
 
 class LoyaltyRankViewSet(viewsets.ModelViewSet):
@@ -46,6 +48,10 @@ class LoyaltyProfileViewSet(viewsets.ModelViewSet):
             return qs
         # Non-staff only sees their own profile
         return qs.filter(user=self.request.user)
+
+    def create(self, request, *args, **kwargs):
+        # Profiles are created by the system; prevent API creation to avoid inconsistencies
+        return Response({"detail": "Method Not Allowed"}, status=405)
 
     @action(detail=True, methods=['post'])
     def adjust(self, request, pk=None):
@@ -101,3 +107,21 @@ class LoyaltyLedgerViewSet(viewsets.ReadOnlyModelViewSet):
     filterset_fields = ['type', 'profile']
     search_fields = ['reason', 'reference', 'profile__user__username']
     ordering_fields = ['created_at']
+
+
+class LoyaltyPreviewView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        # Body: {subtotal: number}
+        subtotal = request.data.get('subtotal', 0)
+        try:
+            discount, message = eligible_discount_for_user(request.user, subtotal=subtotal)
+        except Exception:
+            return Response({"discount": "0.00", "message": None})
+        # Serialize Decimal to string with 2dp
+        try:
+            val = f"{discount:.2f}"
+        except Exception:
+            val = "0.00"
+        return Response({"discount": val, "message": message})

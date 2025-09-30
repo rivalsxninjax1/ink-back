@@ -223,3 +223,21 @@ Copy/Paste Setup (Local dev)
   - curl -H "Authorization: Bearer $ACCESS" http://localhost:8000/api/menu/items/
 
 That’s it. For any unlisted detail, the live Swagger at `/api/docs/` reflects the exact state of routes and serializers in this environment.
+
+Loyalty
+- Base: `/api/loyalty/`
+- Endpoints
+  - GET `/ranks/` → public list of ranks; staff can POST/PUT/PATCH
+  - GET `/profiles/` → user sees only their profile; staff see all
+  - POST `/profiles/{id}/adjust/` (staff) → `{ delta, reason, reference? }`
+  - GET `/profiles/{id}/ledger/` → last entries (max 200)
+  - GET `/ledger/` → read-only ledger (staff and users for their entries)
+  - POST `/preview/` (auth) → `{ subtotal }` → `{ discount, message }`
+- Notes
+  - Profile creation via API is disabled; profiles are system-managed.
+  - Users cannot change `points` or `rank`; only staff can adjust or assign rank.
+  - Legacy paths under `/api/loyalty/loyalty/*` continue to work for backward compatibility.
+- Examples
+  - curl -H 'Authorization: Bearer <token>' http://localhost:8000/api/loyalty/profiles/
+  - curl -X POST -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
+        -d '{"subtotal": 49.99}' http://localhost:8000/api/loyalty/preview/

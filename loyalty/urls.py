@@ -1,11 +1,17 @@
-"""New loyalty URLs module that proxies the legacy loyality URLs.
+"""Loyalty URLs.
 
-Keeps path names stable while allowing new include(("loyalty.urls", ...)).
+If the historical 'loyality.urls' module exists, proxy to it (backward
+compatibility). Otherwise, expose this app's DRF router from api_urls.
 """
 from importlib import import_module
 
-legacy = import_module("loyality.urls")
-
 app_name = "loyalty"
-urlpatterns = getattr(legacy, "urlpatterns", [])
 
+try:
+    legacy = import_module("loyality.urls")
+    urlpatterns = getattr(legacy, "urlpatterns", [])
+except Exception:
+    # Fallback to our own API urls
+    from .api_urls import urlpatterns as _api_urlpatterns
+
+    urlpatterns = _api_urlpatterns
