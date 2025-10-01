@@ -1,5 +1,5 @@
 """Migrations for the canonical 'loyalty' package.
 
-Note: The app label remains 'loyality' to keep DB tables stable.
+Note: Historical migrations may refer to the legacy label 'loyality'.
+The live application uses the canonical 'loyalty' package and APIs.
 """
-

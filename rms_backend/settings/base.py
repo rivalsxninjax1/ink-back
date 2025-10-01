@@ -79,13 +79,6 @@ LOCAL_APPS = [
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
-# Keep migrations under the legacy module path for the historical app label
-MIGRATION_MODULES = globals().get("MIGRATION_MODULES", {}) or {}
-MIGRATION_MODULES.update({
-    # Point the historical app label to the canonical loyalty package migrations
-    "loyality": "loyalty.migrations",
-})
-
 # -----------------------------------------------------------------------------
 # Middleware
 # -----------------------------------------------------------------------------
@@ -329,7 +322,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": (
         "Restaurant Management System API.\n\n"
         "This revision unifies duplicate models and standardizes cart/order endpoints.\n"
-        "Legacy loyalty endpoints remain available under /api/loyality/ but are deprecated."
+        "Loyalty is provided under /api/loyalty/ using the canonical app only."
     ),
     "VERSION": "2.0.0",
     # Generate only for API routes

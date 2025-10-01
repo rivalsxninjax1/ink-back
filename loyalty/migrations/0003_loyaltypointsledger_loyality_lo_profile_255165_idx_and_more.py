@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('loyality', '0002_loyalty_points'),
+        ('loyalty', '0002_loyalty_points'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
@@ -21,4 +21,3 @@ class Migration(migrations.Migration):
             index=models.Index(fields=['type', '-created_at'], name='loyality_lo_type_1d8220_idx'),
         ),
     ]
-

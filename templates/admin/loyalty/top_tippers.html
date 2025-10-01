@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="container">
+    <h1>{% trans "Top Tippers (by total tips paid)" %}</h1>
+
+    <form method="get" class="form-inline" style="margin-bottom: 1rem;">
+      <input type="text" name="q" placeholder="Search user" value="{{ q }}" class="vTextField"/>
+      <input type="date" name="from" value="{{ date_from }}"/>
+      <input type="date" name="to" value="{{ date_to }}"/>
+      <button type="submit" class="button">{% trans "Filter" %}</button>
+    </form>
+
+    {% if active is not None %}
+      <p>
+        {% trans "Loyalty Config Active:" %} {{ active }}
+        {% if threshold %} &middot; {% trans "Threshold:" %} {{ threshold }}{% endif %}
+        {% if discount %} &middot; {% trans "Discount:" %} {{ discount }}{% endif %}
+      </p>
+    {% endif %}
+
+    <table class="adminlist">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>{% trans "User" %}</th>
+          <th>{% trans "Total Tip" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.rank }}</td>
+            <td>{{ row.user_display }}</td>
+            <td>${{ row.total_tip }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3">{% trans "No data" %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

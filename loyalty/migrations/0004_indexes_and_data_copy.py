@@ -97,7 +97,7 @@ def copy_from_loyalty_tables_to_loyality(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("loyality", "0003_loyaltypointsledger_loyality_lo_profile_255165_idx_and_more"),
+        ("loyalty", "0003_loyaltypointsledger_loyality_lo_profile_255165_idx_and_more"),
     ]
 
     operations = [
@@ -111,4 +111,3 @@ class Migration(migrations.Migration):
         ),
         migrations.RunPython(copy_from_loyalty_tables_to_loyality, migrations.RunPython.noop),
     ]
-

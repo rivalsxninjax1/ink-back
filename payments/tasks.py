@@ -224,39 +224,60 @@ def process_loyalty_rewards_task(order_id: int):
         if not user:
             return  # No loyalty for guest orders
         
+        # New canonical loyalty implementation using this repository's models
+        LoyaltyProfile = apps.get_model('loyalty', 'LoyaltyProfile')
+        LoyaltyPointsLedger = apps.get_model('loyalty', 'LoyaltyPointsLedger')
+
+        # Get or create the user's loyalty profile
+        profile, _ = LoyaltyProfile.objects.get_or_create(user=user, defaults={"points": 0})
+
+        # Determine earn ratio from rank (default 1.0 per currency unit)
+        earn_ratio = 1.0
         try:
-            # Try to get loyalty models
-            LoyaltyAccount = apps.get_model('loyality', 'LoyaltyAccount')  # Note: typo in app name
-            LoyaltyTransaction = apps.get_model('loyality', 'LoyaltyTransaction')
-            
-            # Get or create loyalty account
-            loyalty_account, created = LoyaltyAccount.objects.get_or_create(
-                user=user,
-                defaults={'points_balance': 0}
+            r = getattr(profile, 'rank', None)
+            if r and getattr(r, 'is_active', False):
+                earn_ratio = float(getattr(r, 'earn_points_per_currency', 1) or 1)
+        except Exception:
+            earn_ratio = 1.0
+
+        # Compute order total in Decimal if available (supports both 'total' and 'total_amount')
+        from decimal import Decimal
+        try:
+            raw_total = getattr(order, 'total', None) or getattr(order, 'total_amount', None)
+            if raw_total is None or Decimal(str(raw_total)) <= 0:
+                # Try method if available
+                try:
+                    raw_total = order.grand_total()  # type: ignore[attr-defined]
+                except Exception:
+                    raw_total = 0
+            total_amt = Decimal(str(raw_total or 0))
+        except Exception:
+            total_amt = Decimal('0')
+
+        # Simple rule: floor(total * earn_ratio)
+        points_earned = int((total_amt or Decimal('0')) * Decimal(str(earn_ratio)))
+        if points_earned <= 0:
+            return
+
+        from django.db import transaction
+        with transaction.atomic():
+            entry = LoyaltyPointsLedger.objects.create(
+                profile=profile,
+                delta=points_earned,
+                type='EARN',
+                reason='Points earned from order payment',
+                reference=str(getattr(order, 'order_number', order.id)),
+                created_by=None,
             )
-            
-            # Calculate points (e.g., 1 point per dollar spent)
-            points_earned = int(float(order.total))  # Simple 1:1 ratio
-            
-            # Award points
-            from django.db import transaction
-            with transaction.atomic():
-                loyalty_account.points_balance += points_earned
-                loyalty_account.save()
-                
-                # Record transaction
-                LoyaltyTransaction.objects.create(
-                    account=loyalty_account,
-                    transaction_type='earned',
-                    points=points_earned,
-                    order=order,
-                    description=f'Points earned from order #{getattr(order, "order_number", order.id)}'
-                )
-            
-            logger.info(f"Awarded {points_earned} loyalty points to user {user.id} for order {order_id}")
-            
-        except (LookupError, ImportError):
-            logger.info(f"Loyalty system not available for order {order_id}")
+            # Apply to profile balance
+            entry.apply()
+
+        logger.info(
+            "Awarded %s loyalty points to user %s for order %s",
+            points_earned,
+            getattr(user, 'id', None),
+            order_id,
+        )
         
     except Exception:
         logger.exception(f"Failed to process loyalty rewards for order {order_id}")

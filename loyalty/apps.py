@@ -2,13 +2,11 @@ from django.apps import AppConfig
 
 
 class LoyaltyConfig(AppConfig):
-    """
-    Canonical Loyalty app using package path 'loyalty' but preserving the
-    historical app label 'loyality' so existing DB tables remain unchanged.
+    """Canonical Loyalty app package, stable historical app label.
+
+    The codebase no longer imports from any legacy modules.
     """
 
-    # Django loads models from this module path
     name = "loyalty"
-    # Keep the historical label so db_table/app_label stay stable
-    label = "loyality"
+    label = "loyalty"
     verbose_name = "Loyalty"

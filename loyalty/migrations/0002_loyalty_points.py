@@ -6,7 +6,7 @@ from django.conf import settings
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("loyality", "0001_initial"),
+        ("loyalty", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
@@ -36,11 +36,10 @@ class Migration(migrations.Migration):
                 ('reference', models.CharField(blank=True, default='', help_text='Order ID or external reference', max_length=100)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('created_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='loyalty_adjustments', to=settings.AUTH_USER_MODEL)),
-                ('profile', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='ledger', to='loyality.loyaltyprofile')),
+                ('profile', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='ledger', to='loyalty.loyaltyprofile')),
             ],
             options={
                 'ordering': ['-created_at', '-id'],
             },
         ),
     ]
-

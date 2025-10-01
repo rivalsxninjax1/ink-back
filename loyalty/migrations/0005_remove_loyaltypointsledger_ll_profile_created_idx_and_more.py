@@ -6,7 +6,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('loyality', '0004_indexes_and_data_copy'),
+        ('loyalty', '0004_indexes_and_data_copy'),
     ]
 
     operations = [

@@ -236,6 +236,7 @@ Loyalty
 - Notes
   - Profile creation via API is disabled; profiles are system-managed.
   - Users cannot change `points` or `rank`; only staff can adjust or assign rank.
+  - Legacy modules are not used; all functionality comes from the `loyalty` app.
 - Examples
   - curl -H 'Authorization: Bearer <token>' http://localhost:8000/api/loyalty/profiles/
   - curl -X POST -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \

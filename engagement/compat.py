@@ -2,7 +2,7 @@
 Compatibility shims for the engagement app.
 
 This exposes LoyaltyTier for legacy imports by redirecting to the new
-tip-based loyalty model living in the `loyalty` app (with historical label "loyality").
+tip-based loyalty model living in the `loyalty` app.
 
 Any code that previously did:
     from engagement.models import LoyaltyTier
