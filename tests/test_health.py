@@ -1,7 +1,9 @@
 import json
+import pytest
 from django.urls import reverse
 
 
+@pytest.mark.django_db
 def test_health_endpoint(client):
     url = reverse("health")
     resp = client.get(url)

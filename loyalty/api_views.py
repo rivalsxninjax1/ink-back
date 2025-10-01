@@ -108,6 +108,14 @@ class LoyaltyLedgerViewSet(viewsets.ReadOnlyModelViewSet):
     search_fields = ['reason', 'reference', 'profile__user__username']
     ordering_fields = ['created_at']
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+        user = getattr(self.request, 'user', None)
+        if user and getattr(user, 'is_staff', False):
+            return qs
+        # Non-staff: only see their own ledger entries
+        return qs.filter(profile__user=user)
+
 
 class LoyaltyPreviewView(APIView):
     permission_classes = [IsAuthenticated]
