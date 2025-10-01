@@ -1,0 +1,17 @@
+[Unit]
+Description=Daphne for RMS Backend (ASGI)
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/rms_backend.env
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/knk-back
+ExecStart=/opt/rms/venv/bin/daphne -b 127.0.0.1 -p 8000 -w $(/opt/rms/venv/bin/python -c "import multiprocessing as m; print(m.cpu_count()*2+1)") rms_backend.asgi:application
+Restart=always
+TimeoutStartSec=10
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
+

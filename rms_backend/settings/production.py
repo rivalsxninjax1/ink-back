@@ -1,5 +1,12 @@
 # rms_backend/settings/production.py
 from .base import *
+try:
+    _split_csv  # type: ignore[name-defined]
+except NameError:  # pragma: no cover - defensive fallback
+    import os as _os
+    def _split_csv(name: str, default: str = "") -> list[str]:
+        raw = _os.getenv(name, default) or ""
+        return [s.strip() for s in raw.split(",") if s.strip()]
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
 from sentry_sdk.integrations.celery import CeleryIntegration
